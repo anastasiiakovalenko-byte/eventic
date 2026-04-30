@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>What Event Style Is For You</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Baloo 2', cursive;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(135deg,#fff3b0,#ffd6a5,#ffadad,#ffc6ff);
+  overflow:hidden;
+  position:relative;
+}
+
+/* emoji background */
+body::before{
+  content:"🐬 🦉 🐰 🍔 🍕 🍦 ☀️ 🌊 ✨ 🎉 🦉 🐰 🍔 🍕 🍦 🦉";
+  position:absolute;
+  font-size:70px;
+  opacity:0.15;
+  width:200%;
+  height:200%;
+  top:-50%;
+  left:-50%;
+  transform:rotate(-15deg);
+}
+
+.phone{
+  width:100%;
+  max-width:420px;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  position:relative;
+  z-index:2;
+}
+
+.card{
+  width:100%;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter: blur(12px);
+  border-radius:20px;
+  padding:30px;
+  text-align:center;
+  color:#222;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+h1{
+  font-size:32px;
+  margin-bottom:12px;
+}
+
+p{
+  font-size:18px;
+  margin-bottom:20px;
+}
+
+#question{
+  font-size:24px;
+  margin-bottom:15px;
+  font-weight:600;
+}
+
+button{
+  width:100%;
+  padding:16px;
+  margin:10px 0;
+  border:none;
+  border-radius:16px;
+  font-size:20px;
+  cursor:pointer;
+  background:rgba(255,255,255,0.6);
+  transition:0.2s;
+}
+
+button:hover{
+  background:rgba(255,255,255,0.9);
+  transform:scale(1.02);
+}
+
+.loading{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  height:100%;
+}
+
+.loading h1{
+  font-size:28px;
+}
+
+.dot{
+  width:12px;
+  height:12px;
+  background:#333;
+  border-radius:50%;
+  margin:4px;
+  animation:bounce 0.6s infinite alternate;
+}
+
+.dots{
+  display:flex;
+  margin-top:15px;
+}
+
+.dot:nth-child(2){animation-delay:0.2s;}
+.dot:nth-child(3){animation-delay:0.4s;}
+
+@keyframes bounce{
+  from{transform:translateY(0);}
+  to{transform:translateY(-12px);}
+}
+
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+  <div class="card" id="quiz">
+    <h1>What Event Style Is For You?</h1>
+    <p>Answer 3 quick questions 🎉</p>
+
+    <div id="question"></div>
+    <div id="answers"></div>
+  </div>
+
+  <div class="card loading" id="loading">
+    <h1>Generating your vibe...</h1>
+    <div class="dots">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  {
+    q:"What is your favorite animal?",
+    a:["Dolphin 🐬","Owl 🦉","Rabbit 🐰"]
+  },
+  {
+    q:"What is your favorite color?",
+    a:["Yellow ☀️","Blue 🌊","Purple ✨"]
+  },
+  {
+    q:"What is your favorite food?",
+    a:["Burger 🍔","Pizza 🍕","Ice cream 🍦"]
+  }
+];
+
+let index = 0;
+
+function showQuestion(){
+  if(index >= questions.length){
+    document.getElementById("quiz").style.display="none";
+    document.getElementById("loading").style.display="flex";
+    return;
+  }
+
+  document.getElementById("question").innerText = questions[index].q;
+
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
+
+  questions[index].a.forEach(item=>{
+    const btn = document.createElement("button");
+    btn.innerText = item;
+    btn.onclick = ()=>{
+      index++;
+      showQuestion();
+    };
+    answers.appendChild(btn);
+  });
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
